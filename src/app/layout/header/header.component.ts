@@ -84,7 +84,7 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-  // logout() {
-  //   this.authService.logout();
-  // }
+  logout() {
+    this.authService.logout();
+  }
 }

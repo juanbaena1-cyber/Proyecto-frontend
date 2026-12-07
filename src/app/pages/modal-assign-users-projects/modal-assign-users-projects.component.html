@@ -1,0 +1,33 @@
+<div class="col-lg-12 col-md-12 col-sm-12">
+  <h2 mat-dialog-title>Asignar usuarios al proyecto</h2>
+  <div mat-dialog-content>
+    <p class="project-name">Proyecto: <strong>{{ data?.projectName }}</strong></p>
+
+    @if (isLoading()) {
+      <mat-spinner diameter="32"></mat-spinner>
+    } @else if (availableUsers().length === 0) {
+      <p class="info-text">
+        No hay usuarios disponibles para asignar: todos tus usuarios ya participan en este proyecto
+        o aún no has creado usuarios en "Gestión de usuarios".
+      </p>
+    } @else {
+      <form [formGroup]="formAssignUsers">
+        <mat-form-field class="w-100 mt-2" appearance="outline">
+          <mat-label>Usuarios</mat-label>
+          <mat-select formControlName="usuario_ids" multiple>
+            @for (user of availableUsers(); track user.id) {
+              <mat-option [value]="user.id">{{ user.nombre }} ({{ user.email }})</mat-option>
+            }
+          </mat-select>
+          <mat-hint>Puedes seleccionar varios usuarios a la vez.</mat-hint>
+        </mat-form-field>
+      </form>
+    }
+  </div>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancelar</button>
+    <button mat-button cdkFocusInitial
+      [disabled]="formAssignUsers.invalid || !formAssignUsers.get('usuario_ids')?.value?.length || isSaving()"
+      (click)="onSubmit()">Asignar</button>
+  </mat-dialog-actions>
+</div>

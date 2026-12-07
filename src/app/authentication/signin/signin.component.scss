@@ -2,7 +2,7 @@
 .left-img {
     background-size: contain;
     background-repeat: no-repeat;
-    width: 100%;
+    width: calc(100% - 80px);
     background-color: white;
     height: 100%;
     margin-left: 80px;

@@ -1,0 +1,129 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+      <div class="block-header">
+        <!-- breadcrumb -->
+        <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active">
+        </app-breadcrumb>
+      </div>
+    }
+
+    <div class="row clearfix">
+      <!-- Información general del proyecto -->
+      <div class="col-md-12">
+        <div class="card">
+          <div class="body">
+            <div class="materialTableHeader">
+              <div class="left">
+                <ul class="header-buttons-left ms-0">
+                  <li class="tbl-title">
+                    <h2>Información del proyecto</h2>
+                  </li>
+                </ul>
+              </div>
+              <div class="right">
+                <ul class="tbl-export-btn">
+                  <li>
+                    <button mat-stroked-button (click)="goBack()">
+                      <mat-icon>arrow_back</mat-icon> Volver
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            @if (isLoading() && !project()) {
+              <mat-spinner class="loading-spinner" diameter="40"></mat-spinner>
+            }
+
+            @if (project(); as project) {
+              <div class="row project-info">
+                <div class="col-md-6 mb-3">
+                  <span class="info-label">Nombre</span>
+                  <p class="info-value">{{ project.nombre }}</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <span class="info-label">Fecha de creación</span>
+                  <p class="info-value">{{ project.fecha_creacion | date: 'dd/MM/yyyy hh:mm a' }}</p>
+                </div>
+                <div class="col-md-12 mb-3">
+                  <span class="info-label">Descripción</span>
+                  <p class="info-value">{{ project.descripcion || 'Sin descripción' }}</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <span class="info-label">Administrador responsable</span>
+                  <p class="info-value">{{ project.administrador?.nombre }}</p>
+                  <small class="text-muted">{{ project.administrador?.email }}</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <span class="info-label">Usuarios asignados</span>
+                  <p class="info-value">{{ dataSource.data.length }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Usuarios asignados al proyecto -->
+      <div class="col-md-12">
+        <div class="card">
+          <div class="body">
+            <div class="materialTableHeader">
+              <div class="left">
+                <ul class="header-buttons-left ms-0">
+                  <li class="tbl-title">
+                    <h2>Usuarios asignados</h2>
+                  </li>
+                </ul>
+              </div>
+              @if (isProjectAdministrator()) {
+                <div class="right">
+                  <ul class="tbl-export-btn">
+                    <li>
+                      <button mat-flat-button class="bg-cyan" (click)="openModalAssignUsers()">Asignar usuarios</button>
+                    </li>
+                  </ul>
+                </div>
+              }
+            </div>
+            <div class="table-responsive">
+              <table mat-table [dataSource]="dataSource" class="w-100">
+                <ng-container matColumnDef="name">
+                  <th mat-header-cell *matHeaderCellDef> Nombre </th>
+                  <td mat-cell *matCellDef="let element"> {{ element.nombre }} </td>
+                </ng-container>
+                <ng-container matColumnDef="email">
+                  <th mat-header-cell *matHeaderCellDef> Correo electrónico </th>
+                  <td mat-cell *matCellDef="let element"> {{ element.email }} </td>
+                </ng-container>
+                <ng-container matColumnDef="role">
+                  <th mat-header-cell *matHeaderCellDef width="20%"> Rol </th>
+                  <td mat-cell *matCellDef="let element"> {{ getRoleName(element.rol_id) }} </td>
+                </ng-container>
+                <ng-container matColumnDef="action">
+                  <th mat-header-cell *matHeaderCellDef width="10%"> Acciones </th>
+                  <td mat-cell *matCellDef="let element">
+                    <button mat-icon-button matTooltip="Retirar del proyecto" (click)="removeUserFromProject(element)">
+                      <mat-icon>person_remove</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedColumns()"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns();"></tr>
+              </table>
+              @if (!isLoading() && dataSource.data.length === 0) {
+                <div class="no-data-message">
+                  Este proyecto aún no tiene usuarios asignados.
+                </div>
+              }
+
+              <mat-paginator [pageSize]="5" showFirstLastButtons [pageSizeOptions]="[5, 10, 15]">
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

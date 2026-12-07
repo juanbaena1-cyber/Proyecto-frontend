@@ -6,3 +6,59 @@
 //     height: 50vh;
 //     width: 80%;
 // }
+.welcome-card {
+    padding: 24px;
+}
+
+.welcome-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.welcome-email {
+    margin: 4px 0 16px;
+    color: #6c757d;
+}
+
+.role-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background-color: #ede7f6;
+    color: #4527a0;
+    font-size: 15px;
+}
+
+.section-title {
+    margin-top: 0;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.permissions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.permissions-label {
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.permission-chip {
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #b39ddb;
+    font-size: 13px;
+}

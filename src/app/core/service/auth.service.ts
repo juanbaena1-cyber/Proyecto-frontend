@@ -86,6 +86,8 @@ export class AuthService {
   }
 
   logout() {
+    // El token se guarda como 'accessToken' (y una copia en 'token'): se eliminan ambos
+    sessionStorage.removeItem('accessToken');
     sessionStorage.removeItem('token');
     this.router.navigate(['/authentication/signin'], {
       queryParams: {},

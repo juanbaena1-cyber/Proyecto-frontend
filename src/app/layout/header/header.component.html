@@ -6,7 +6,8 @@
       <a href="#" onClick="return false;" class="bars" (click)="mobileMenuSidebarOpen($event,'overlay-open')"></a>
       <a class="navbar-brand" routerLink="dashboard/main">
         <!-- <img src="assets/images/perfil-ocgn.jpg" width="30" height="30" alt="" /> -->
-        <span class="logo-name"></span>
+        <img src="assets/images/brand/logo.png" width="30" height="30" alt="Órbita" />
+        <span class="logo-name">Órbita</span>
       </a>
     </div>
     <div class="collapse navbar-collapse" [ngClass]="isNavbarCollapsed ? '' : 'show'">
@@ -31,14 +32,14 @@
           <button mat-button [matMenuTriggerFor]="profilemenu">
             <div class="chip dropdown-toggle" ngbDropdownToggle class="">
               <span>{{ userLogged }}</span>
-              <img src="imagen de preferencia" class="user_img" width="32" height="32" alt="User">
+              <img src="assets/images/brand/logo.png" class="user_img" width="32" height="32" alt="User">
             </div>
           </button>
           <mat-menu #profilemenu="matMenu" class="profile-menu">
             <div class="noti-list">
               <div class="menu ">
                 <div class="user_dw_menu">
-                  <button mat-menu-item class="user-item-list">
+                  <button mat-menu-item class="user-item-list" (click)="logout()">
                     <app-feather-icons [icon]="'log-out'" [class]="'user-menu-icons'"></app-feather-icons>Cerrar sesión
                   </button>
                 </div>

@@ -1,3 +1,62 @@
 <section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+      <div class="block-header">
+        <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active">
+        </app-breadcrumb>
+      </div>
+    }
+    <div class="row clearfix">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="body welcome-card">
+            <div>
+              <h2 class="welcome-title">¡Bienvenido a Órbita, {{ userName }}!</h2>
+              <p class="welcome-email">{{ userEmail }}</p>
+              <div class="role-box">
+                <mat-icon>{{ isAdmin ? 'admin_panel_settings' : 'person' }}</mat-icon>
+                <span>Rol: <strong>{{ roleName }}</strong></span>
+              </div>
+              @if (permissions.length) {
+                <div class="permissions">
+                  <span class="permissions-label">Permisos de tu rol:</span>
+                  @for (permission of permissions; track permission) {
+                    <span class="permission-chip">{{ permission }}</span>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <div class="col-md-12">
+        <div class="card">
+          <div class="body">
+            <h4 class="section-title">¿Qué puedes hacer?</h4>
+            @if (isAdmin) {
+              <p>Como <strong>Administrador</strong> puedes gestionar los usuarios a tu cargo,
+                crear y administrar proyectos y asignar o retirar usuarios de ellos.</p>
+              <div class="actions">
+                <a mat-flat-button class="bg-cyan" routerLink="/page/projects">
+                  <mat-icon>folder_open</mat-icon> Gestión de proyectos
+                </a>
+                <a mat-stroked-button routerLink="/page/users">
+                  <mat-icon>group</mat-icon> Gestión de usuarios
+                </a>
+              </div>
+            } @else {
+              <p>Como <strong>Usuario</strong> puedes consultar los proyectos en los que participas
+                y ver su detalle y a sus integrantes.</p>
+              <div class="actions">
+                <a mat-flat-button class="bg-cyan" routerLink="/page/projects">
+                  <mat-icon>folder_open</mat-icon> Mis proyectos
+                </a>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
